@@ -5,39 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>실습 4: 댓글 추가/삭제</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Noto Sans KR', sans-serif;
-      padding: 30px;
+      margin: 0 auto;
+      max-width: 680px;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, 'Noto Sans KR', sans-serif;
+      padding: 50px 20px;
+      background: #f4f7fb;
+      color: #222;
     }
+    body > h3:first-of-type {
+      font-size: 1.6rem;
+      color: #1e5bb8;
+      margin: 0 0 6px;
+    }
+    body > p { color: #6b7280; margin: 0 0 16px; }
+    hr {
+      border: none;
+      border-top: 1px solid #e5eaf2;
+      margin: 0 0 24px;
+    }
+    h3 { margin: 28px 0 12px; }
     ul {
       list-style-type: none;
-      padding: 0;
+      padding: 8px;
+      margin: 0;
+      min-height: 60px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(17, 38, 80, .07);
+    }
+    ul:empty::before {
+      content: "아직 댓글이 없습니다.";
+      display: block;
+      padding: 14px;
+      color: #9aa3b0;
+      text-align: center;
     }
     li {
-      background-color: #f1f1f1;
-      margin: 5px 0;
-      padding: 10px;
-      border-bottom: 1px solid #ccc;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 14px 16px;
+      border-bottom: 1px solid #eef1f6;
+      border-radius: 8px;
       cursor: pointer;
+      transition: background-color .2s;
     }
+    li:last-child { border-bottom: none; }
     li:hover {
-      background-color: #ffdddd;
+      background-color: #fff1f1;
     }
     li:hover::after {
       content: " (클릭하여 삭제)";
-      color: red;
+      color: #e03131;
       font-size: 0.8em;
       font-weight: bold;
     }
     button {
-      padding: 10px 20px;
-      font-size: 16px;
-      background-color: #4CAF50;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      background-color: #1e5bb8;
       color: white;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(30, 91, 184, .25);
+      transition: background-color .2s, transform .1s;
     }
+    button:hover { background-color: #194c98; }
+    button:active { transform: scale(.97); }
   </style>
   <script>
     function addComment() {

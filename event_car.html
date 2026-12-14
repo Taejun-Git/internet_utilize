@@ -8,7 +8,36 @@
             margin: 0;
             height: 100vh;
             overflow: hidden;
-            background: url("car-background.png") center / cover no-repeat;
+            background: #efe9e4 url("car-background.png") center / cover no-repeat;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+            color: #3b2f4a;
+        }
+
+        /* 상단 제목 + 안내문: 반투명 카드 */
+        body > h3,
+        body > p {
+            box-sizing: border-box;
+            width: 480px;
+            max-width: calc(100% - 40px);
+            margin: 0 auto;
+            padding: 0 28px;
+            text-align: center;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(4px);
+        }
+        body > h3 {
+            margin-top: 22px;
+            padding-top: 14px;
+            font-size: 1.4rem;
+            color: #6d28d9;
+            border-radius: 14px 14px 0 0;
+        }
+        body > p {
+            padding-bottom: 14px;
+            font-size: .95rem;
+            color: #5b5366;
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 6px 18px rgba(76, 29, 149, .12);
         }
 
         #car {
@@ -17,6 +46,8 @@
             top: 100px;
             width: 120px;
             height: 65px;
+            z-index: 5;
+            filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .25));
         }
 
         .car-roof {
@@ -83,7 +114,17 @@
         #info {
             position: fixed;
             bottom: 20px; left: 20px;
-            padding: 10px; background: #eee; border: 1px solid #aaa;
+            z-index: 10;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, .88);
+            backdrop-filter: blur(4px);
+            border: 1px solid #ddd6fe;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(76, 29, 149, .15);
+            font-size: .9rem;
+            font-weight: 600;
+            color: #6d28d9;
+            font-variant-numeric: tabular-nums;
         }
     </style>
     <script>

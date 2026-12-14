@@ -4,12 +4,124 @@
   <meta charset="UTF-8">
   <title>실습 5: 스마트 피자 주문서</title>
   <style>
-    #menu_box {
-      border: 1px solid black;
-      padding: 15px;
-      margin-bottom: 15px;
-      border-radius: 5px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 50px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
     }
+    body > h3 {
+      max-width: 600px;
+      margin: 0 auto 10px;
+      font-size: 1.6rem;
+      color: #1e5bb8;
+      text-align: center;
+    }
+    body > hr {
+      width: 80px;
+      margin: 0 auto 30px;
+      border: none;
+      border-top: 3px solid #1e5bb8;
+      border-radius: 3px;
+    }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 28px 30px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(17, 38, 80, .07);
+      font-weight: 600;
+    }
+    #menu_box {
+      border: 1px solid #e5eaf2;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      border-radius: 10px;
+      background: #fafcff;
+      font-weight: 400;
+    }
+    #menu_box h4 {
+      margin: 0 0 8px;
+      color: #1e5bb8;
+    }
+    #menu_box > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px dashed #dde3ec;
+    }
+    #menu_box > div:last-child { border-bottom: none; }
+    .menu-check {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #1e5bb8;
+      cursor: pointer;
+    }
+    .menu-qty {
+      margin-left: auto;
+      width: 64px !important;
+      padding: 5px;
+      text-align: center;
+      border: 1px solid #ccd5e0;
+      border-radius: 6px;
+      font: inherit;
+    }
+    #addr, #total {
+      padding: 9px 12px;
+      border: 1px solid #ccd5e0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 400;
+    }
+    #addr {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    #addr:focus, .menu-qty:focus {
+      outline: none;
+      border-color: #1e5bb8;
+      box-shadow: 0 0 0 3px rgba(30, 91, 184, .15);
+    }
+    #total {
+      width: 150px;
+      margin: 0 4px 0 8px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #d9480f;
+      background: #fff8f0;
+      border-color: #ffd8b5;
+    }
+    input[type="submit"],
+    input[type="reset"] {
+      padding: 11px 24px;
+      margin-right: 6px;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    input[type="submit"] {
+      background: #1e5bb8;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(30, 91, 184, .25);
+    }
+    input[type="submit"]:hover { background: #194c98; }
+    input[type="reset"] {
+      background: #eef1f6;
+      color: #555;
+    }
+    input[type="reset"]:hover { background: #e1e6ee; }
   </style>
   <script>
     function recalc() { //수량 늘리거나 체크 여부에 따라 처음부터 다 계산
