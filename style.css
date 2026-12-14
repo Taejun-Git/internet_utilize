@@ -5,87 +5,246 @@
 :root {
   --primary: #1e5bb8;      /* 메인 포인트 색상 */
   --primary-dark: #194c98; /* 호버/진한 포인트 */
-  --bg: #f7f9fc;           /* 전체 배경 색 */
+  --bg: #f4f7fb;           /* 전체 배경 색 */
   --text: #222222;         /* 본문 글자 색 */
+  --muted: #6b7280;        /* 보조 글자 색 */
+  --line: #e5eaf2;         /* 구분선 색 */
+  --soft: #eef4fd;         /* 연한 포인트 배경 */
 }
 /* ============================================================= */
 
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- 헤더 ---------- */
 header {
-  padding: 2rem 1rem;
+  padding: 2.75rem 1rem 2.25rem;
   text-align: center;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: #ffffff;
 }
-header .subtitle { margin-top: .25rem; opacity: .95; }
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+header .subtitle {
+  margin: .5rem 0 0;
+  opacity: .9;
+  font-size: 1rem;
+}
 
+/* ---------- 내비게이션 ---------- */
 nav {
-  background: var(--primary-dark);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
   display: flex;
-  gap: 1rem;
-  padding: .75rem 1rem;
+  gap: .5rem;
+  padding: .6rem 1rem;
   justify-content: center;
   flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
 }
 nav a {
-  color: #ffffff;
+  color: var(--primary-dark);
   text-decoration: none;
   font-weight: 600;
-  padding: .25rem .5rem;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  transition: background .2s, color .2s;
 }
-nav a:hover { text-decoration: underline; }
+nav a:hover {
+  background: var(--soft);
+  color: var(--primary);
+}
 
+/* ---------- 본문 카드 ---------- */
 .container {
-  max-width: 900px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 2rem 2.25rem;
   background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(17, 38, 80, .07);
 }
 
-section { margin-bottom: 1rem; }
-h1, h2, h3 { margin: .2rem 0 .6rem; }
+section { margin-bottom: 0; }
 
+h1, h2, h3 { margin: .2rem 0 .6rem; line-height: 1.35; }
+
+.container h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  padding-bottom: .6rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--soft);
+}
+.container h3 {
+  font-size: 1.15rem;
+  margin-top: 1.4rem;
+}
+.container h1 {               /* 랜덤 뽑기 결과 */
+  font-size: 2.2rem;
+  color: var(--primary);
+  text-align: center;
+  margin: 1rem 0;
+  padding: 1.2rem;
+  background: var(--soft);
+  border-radius: 12px;
+}
+
+.container p { margin: .5rem 0; }
+.container p i { color: var(--muted); font-size: .92rem; }
+
+.container hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+
+.container a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.container a:hover { text-decoration: underline; }
+
+/* ---------- 일반 목록 (홈/소개/연락처) ---------- */
+.container ul {
+  padding-left: 0;
+  list-style: none;
+  margin: .5rem 0 1rem;
+}
+.container ul li {
+  position: relative;
+  padding: .45rem 0 .45rem 1.3rem;
+  border-bottom: 1px dashed var(--line);
+}
+.container ul li:last-child { border-bottom: none; }
+.container ul li::before {
+  content: "";
+  position: absolute;
+  left: .2rem;
+  top: 1.05rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ---------- 포트폴리오 목록 (번호 카드) ---------- */
+.container ol {
+  list-style: none;
+  counter-reset: item;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .9rem;
+}
+.container ol li {
+  counter-increment: item;
+  position: relative;
+  padding: 1rem 1.2rem 1rem 4rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfdff;
+  color: #444;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.container ol li::before {
+  content: counter(item);
+  position: absolute;
+  left: 1.1rem;
+  top: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container ol li:hover {
+  transform: translateY(-2px);
+  border-color: #c9d8f0;
+  box-shadow: 0 6px 16px rgba(30, 91, 184, .1);
+}
+.container ol li strong {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+/* ---------- 연락처 폼 ---------- */
 .contact-form {
   display: grid;
   grid-template-columns: 1fr;
   gap: .5rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #fafcff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.contact-form label {
+  font-weight: 600;
+  font-size: .95rem;
+  margin-top: .3rem;
 }
 input, textarea {
   width: 100%;
-  padding: .6rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  padding: .7rem .8rem;
+  border: 1px solid #d6dde8;
+  border-radius: 8px;
   font: inherit;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
 }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 91, 184, .15);
+}
+textarea { resize: vertical; }
+
 button {
-  padding: .6rem .8rem;
+  padding: .75rem 1rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--primary);
   color: #fff;
   cursor: pointer;
+  font: inherit;
   font-weight: 600;
+  margin-top: .5rem;
+  transition: background .2s;
 }
 button:hover { background: var(--primary-dark); }
 
+/* ---------- 푸터 ---------- */
 footer {
   text-align: center;
-  padding: 2rem 1rem;
-  color: #666;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--muted);
 }
 
+/* ---------- 모바일 ---------- */
 @media (max-width: 600px) {
-  header h1 { font-size: 1.25rem; }
-  .container { margin: 1rem; padding: .75rem; }
+  header { padding: 2rem 1rem 1.6rem; }
+  header h1 { font-size: 1.4rem; }
+  .container { margin: 1rem; padding: 1.25rem; }
+  .container ol li { padding-left: 3.4rem; }
+  .container ol li::before { left: .8rem; }
 }
