@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>실습 5: 스마트 피자 주문서</title>
+  <style>
+    #menu_box {
+      border: 1px solid black;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+  </style>
+  <script>
+    function recalc() { //수량 늘리거나 체크 여부에 따라 처음부터 다 계산
+      var total = 0;
+      var checks = document.getElementsByClassName("menu-check"); //classname에 해당하는 객체들 호출, 배열형태로 저장됨
+      var qtys = document.getElementsByClassName("menu-qty"); //수량
+
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) { //체크된 항목만 계산, checked 프로퍼티 -> 현재 선택상태를 T/F로 반환
+          var price = parseInt(checks[i].value);
+          var quantity = parseInt(qtys[i].value);
+
+          if (isNaN(quantity) || quantity < 1) { //isNaN -> not a number
+            quantity = 1;
+          }
+          total += price * quantity;
+        }
+      }
+      document.getElementById("total").value = total;
+    }
+
+    function checkAddress() { //주소 입력창에서 포커스가 빠져나갈 때(onblur) 호출
+      var addr = document.getElementById("addr");
+      if (addr.value.trim() == "") { //주소 입력되지 않았다면
+        alert("배달 받으실 주소를 반드시 입력해주세요!");
+        addr.focus(); //포커스를 주소 입력창으로 되돌림
+      }
+    }
+
+    function validate(e) {
+      var total = parseInt(document.getElementById("total").value);
+      var addr = document.getElementById("addr");
+
+      if (total == 0) {
+        alert("상품을 적어도 하나는 선택해야 주문 가능합니다.");
+        e.preventDefault(); //해당 객체에 이벤트가 발생했을 때 브라우저가 수행하는 동작 막기
+        return false;
+      } //중요
+
+      if (addr.value.trim() === "") {
+        alert("배달 받으실 주소를 반드시 입력해주세요!");
+        e.preventDefault();
+        return false; // 주문 완료 알림까지 진행하지 않음
+      }
+
+      alert("주문이 완료되었습니다! (총 결제금액: " + total + "원)");
+      e.preventDefault();
+      return false;
+    } // T/F 반환 -> false고정
+  </script>
+</head>
+<body>
+<h3>피자 주문서 (이벤트 활용)</h3>
+<hr>
+
+<form action="#" onsubmit="return validate(event)"> <!-- 상품 선택 안했거나, 제대로 했더라도 페이지 이동 막는다.-->
+
+  <div id="menu_box">
+    <h4>[메뉴 선택]</h4>
+
+    <div>
+      <input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자 (15,000원)
+      <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+    </div>
+    <div>
+      <input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자 (12,000원)
+      <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+    </div>
+    <div>
+      <input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가 (2,000원)
+      <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+    </div>
+    <div>
+      <input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L (1,500원)
+      <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+    </div>
+  </div>
+
+  배달 주소: <input type="text" id="addr" size="50" placeholder="주소를 입력하세요" onblur="checkAddress()"> <!--focus 해제시 checkAddress()호출-->
+  <br><br>
+
+  주문 합계: <input type="text" id="total" value="0" readonly> 원
+  <br><br>
+
+  <input type="submit" value="주문하기">
+  <input type="reset" value="초기화" onclick="setTimeout(recalc, 0)">
+</form>
+</body>
+</html>

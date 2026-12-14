@@ -1,82 +1,59 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>내맘대로 랜덤 뽑기 - 인터넷활용 실습</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>식사 랜덤 뽑기</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .random-page { max-width: 680px; margin: 0 auto; padding: 32px 20px; }
-        .random-nav { display: flex; flex-wrap: wrap; gap: 20px; margin: 24px 0; }
-        .random-nav a { text-decoration: underline; }
-        .random-result {
-            background: #ece2ce;
-            color: #302c25;
-            padding: 24px;
-            border-radius: 8px;
-            overflow-wrap: anywhere;
-        }
-        .random-choice { font-size: 2rem; font-weight: bold; color: #79392d; }
-        .random-page footer { margin-top: 24px; }
-    </style>
 </head>
-<body class="random-page">
+<body>
 <header>
-    <h1>고태준</h1>
-    <p class="subtitle">배우고, 만들고, 기록하는 중.</p>
+    <h1>이름: 고태준</h1>
+    <p class="subtitle">한 줄 소개: 광운대학교 인터넷 활용 과목 수강생입니다.</p>
 </header>
-
-<nav class="random-nav" aria-label="포트폴리오 메뉴">
+<nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="contact.html">Contact</a>
 </nav>
-
 <main class="container">
-    <section class="random-result">
-        <h2>String + Array + Math 조합: 내맘대로 뽑기</h2>
-        <script>
-            // 쉼표로 구분한 항목을 한 번 입력받습니다.
-            const defaultList = "제육볶음,돈까스,순대국,김치찌개,햄버거,초밥,파스타,샐러드,떡볶이,마라탕,사과,바나나,딸기,수박";
-            const inputString = prompt("항목을 쉼표(,)로 구분하여 입력하세요.", defaultList);
+    <section>
+        <h2>식사 랜덤 뽑기</h2>
 
-            if (!inputString || !inputString.trim()) {
+        <script>
+            let defaultList = "짜장면,짬뽕,제육볶음";
+            let inputString = prompt("항목을 콤마(,)로 구분하여 입력하세요", defaultList);
+
+            // 사용자가 취소한 경우
+            if (!inputString) {
                 document.write("<h3>뽑기를 취소했습니다.</h3>");
             } else {
-                // 문자열을 배열로 나누고 양쪽 공백과 빈 항목을 제거합니다.
-                const items = inputString.split(",")
-                    .map((item) => item.trim())
-                    .filter((item) => item !== "");
+                //split()의 반환값이 배열
+                let items = inputString.split(',');
 
-                if (items.length === 0) {
-                    document.write("<h3>항목을 한 개 이상 입력하세요.</h3>");
-                } else {
-                    const index = Math.floor(Math.random() * items.length);
-                    const choice = items[index];
+                // 0 ~ length - 1 사이의 정수 index에 들어감.
+                let index = Math.floor(Math.random() * items.length);
 
-                    // 입력한 글자가 HTML 태그로 해석되지 않도록 변환합니다.
-                    function escapeHtml(text) {
-                        return text.replaceAll("&", "&amp;")
-                            .replaceAll("<", "&lt;")
-                            .replaceAll(">", "&gt;");
-                    }
+                document.write("<h3>입력한 항목 (총 " + items.length + "개):</h3>");
+                document.write("<p>" + inputString + "</p>");
+                document.write("<hr>");
+                document.write("<h3> 당신의 선택은...</h3>");
 
-                    document.write("<h3>입력한 항목 (총 " + items.length + "개)</h3>");
-                    document.write("<p>" + escapeHtml(items.join(", ")) + "</p>");
-                    document.write("<hr>");
-                    document.write("<h3>당신의 선택은...</h3>");
-                    document.write('<p class="random-choice">' + escapeHtml(choice) + "!</p>");
-                }
+                // .trim() : 공백 제거 (결과를 다시 choice에 저장해야 적용됨)
+                let choice = items[index];
+                choice = choice.trim();
+
+                document.write("<h1> " + choice + " !!!!</h1>");
+                document.write("<p><i>새로고침(F5)을 눌러 다시 뽑을 수 있습니다.</i></p>");
             }
-
-            document.write("<p>새로고침(F5)을 눌러 다시 뽑을 수 있습니다.</p>");
         </script>
+
     </section>
 </main>
-
 <footer>
-    <small>&copy; 고태준</small>
+    <small>&copy; <span id="year"></span> 이름: 고태준</small>
 </footer>
+<script src="script.js"></script>
 </body>
 </html>
